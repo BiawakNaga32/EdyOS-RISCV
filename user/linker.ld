@@ -1,0 +1,33 @@
+OUTPUT_ARCH(riscv)
+ENTRY(_start)
+
+SECTIONS {
+    . = 0x00010000;
+
+    .text : ALIGN(4096) {
+        *(.text.entry)
+        *(.text .text.*)
+    }
+
+    .rodata : ALIGN(4096) {
+        *(.rodata .rodata.*)
+        *(.srodata .srodata.*)
+    }
+
+    .data : ALIGN(4096) {
+        *(.data .data.*)
+        *(.sdata .sdata.*)
+    }
+
+    .bss : ALIGN(4096) {
+        *(.bss .bss.*)
+        *(.sbss .sbss.*)
+    }
+
+    /DISCARD/ : {
+        *(.eh_frame)
+        *(.eh_frame_hdr)
+        *(.comment)
+        *(.riscv.attributes)
+    }
+}
