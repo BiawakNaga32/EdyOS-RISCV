@@ -1,0 +1,17 @@
+[build]
+target = "riscv64gc-unknown-none-elf"
+
+[target.riscv64gc-unknown-none-elf]
+rustflags = [
+    "-Clink-arg=-Tlinker.ld",
+    "-Clink-arg=-nostdlib",
+    "-Clink-arg=-static",
+]
+runner = [
+    "C:\\Program Files\\qemu\\qemu-system-riscv64.exe",
+    "-machine", "virt",
+    "-nographic",
+    "-bios", "none",
+    "-serial", "mon:stdio",
+    "-kernel"
+]
