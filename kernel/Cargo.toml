@@ -1,0 +1,8 @@
+[package]
+name = "edyos"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "edyos"
+path = "src/main.rs"
