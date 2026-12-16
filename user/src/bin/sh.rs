@@ -47,9 +47,10 @@ fn print_motd() {
 
 fn print_help() {
     println!("EdyOS Unix Shell (sh) - Built-ins & Coreutils:");
-    println!("  Coreutils : ls [-l|-1] [path], cat [file], echo [-n] [text], run [-v|-i] <elf>, shutdown");
+    println!("  Coreutils : ls [-l|-1] [path], cat [file], echo [-n] [text], clear (cls)");
+    println!("  System    : meminfo, run [-v|-i] <elf>, shutdown");
     println!("  Built-ins : cd [dir], help, exit [code]");
-    println!("  ELF Apps  : run /apps/semtest [race|mutex|prodcons|all]");
+    println!("  Demos     : memhog, run /apps/semtest [race|mutex|prodcons|all]");
     println!("  Operators : cmd1 | cmd2 (pipe), > file, >> file, < file, cmd & (bg)");
 }
 
